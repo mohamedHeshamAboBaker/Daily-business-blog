@@ -7,35 +7,142 @@
     <link rel="stylesheet" href="Css/bootstrap.min.css">
     <link rel="stylesheet" href="Css/fonts.css">
     <link rel="stylesheet" href="Css/main.css">
-    <title>Daily business blog</title>
+    <title>Study Schedule Generator</title>
 </head>
 <body>
     <nav class="nav">
-        <span id="light" onclick="change()"><i class="fas fa-moon"></i></span> 
-        <span id="add" onclick="add_disc()"><i class="fas fa-plus-square"></i></span>
+        <div class="nav-title">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Study Schedule Generator</span>
+        </div>
+        <span id="light" onclick="toggleDarkMode()"><i class="fas fa-moon"></i></span>
     </nav>
 
-    <section class="sec2">
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Input Section -->
+            <div class="col-lg-5 col-md-12 input-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h4><i class="fas fa-edit"></i> Schedule Configuration</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="scheduleForm">
+                            <!-- Wake-up Time -->
+                            <div class="form-group">
+                                <label for="wakeTime">
+                                    <i class="fas fa-sun"></i> Wake-up Time
+                                </label>
+                                <input type="time" class="form-control" id="wakeTime" required>
+                            </div>
 
-        <div class="inbut">
-            <label for="work">your work</label>
-            <input type="text" name="" id="work" placeholder="Enter your work">
-            <br>
-            <label for="disc">your description</label>
-            <input id="disc" type="text" placeholder="Enter your description">
+                            <!-- Bedtime -->
+                            <div class="form-group">
+                                <label for="bedTime">
+                                    <i class="fas fa-moon"></i> Bedtime
+                                </label>
+                                <input type="time" class="form-control" id="bedTime" required>
+                            </div>
+
+                            <!-- Non-Study Time -->
+                            <div class="form-group">
+                                <label for="nonStudyTime">
+                                    <i class="fas fa-utensils"></i> Non-Study Time (Total Hours)
+                                </label>
+                                <input type="number" class="form-control" id="nonStudyTime" 
+                                       min="0" max="24" step="0.5" placeholder="e.g., 3" required>
+                                <small class="form-text text-muted">
+                                    Total hours for meals, commute, personal errands, etc.
+                                </small>
+                            </div>
+
+                            <!-- Total Study Hours -->
+                            <div class="form-group">
+                                <label for="totalStudyHours">
+                                    <i class="fas fa-book"></i> Total Required Study Hours
+                                </label>
+                                <input type="number" class="form-control" id="totalStudyHours" 
+                                       min="0" max="24" step="0.5" placeholder="e.g., 6" required>
+                            </div>
+
+                            <!-- Study Style -->
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-brain"></i> Preferred Study Style
+                                </label>
+                                <div class="study-style-options">
+                                    <div class="custom-radio">
+                                        <input type="radio" id="consecutive" name="studyStyle" 
+                                               value="consecutive" checked>
+                                        <label for="consecutive">
+                                            <strong>Consecutive (Deep Work)</strong>
+                                            <small>Prioritize largest uninterrupted study blocks</small>
+                                        </label>
+                                    </div>
+                                    <div class="custom-radio">
+                                        <input type="radio" id="intermittent" name="studyStyle" 
+                                               value="intermittent">
+                                        <label for="intermittent">
+                                            <strong>Intermittent (Spaced Practice)</strong>
+                                            <small>Break into 1-2 hour sessions throughout the day</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Available Time Slots -->
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-clock"></i> Available Time Slots for Study
+                                </label>
+                                <div id="timeSlotsContainer">
+                                    <div class="time-slot-row">
+                                        <input type="time" class="form-control slot-start" required>
+                                        <span class="time-separator">to</span>
+                                        <input type="time" class="form-control slot-end" required>
+                                        <button type="button" class="btn btn-danger btn-sm remove-slot" 
+                                                onclick="removeTimeSlot(this)" disabled>
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm mt-2" 
+                                        onclick="addTimeSlot()">
+                                    <i class="fas fa-plus"></i> Add Time Slot
+                                </button>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary btn-block btn-generate">
+                                <i class="fas fa-magic"></i> Generate Schedule
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="col-lg-7 col-md-12 output-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h4><i class="fas fa-calendar-check"></i> Your Daily Schedule</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="scheduleOutput" class="schedule-output">
+                            <div class="empty-state">
+                                <i class="fas fa-calendar-plus"></i>
+                                <p>Fill in the form and click "Generate Schedule" to see your personalized study plan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <button class="btn1" onclick="creatDiv()">OK</button>
+    </div>
 
-      
-    </section>
-
-    <section class="sec1" id="sec1">
-        <h1 class="myh1">Hello in Daily business blog</h1>
-    </section>
-
-    <script src="Js/bootstrap.min.js"></script>
     <script src="Js/jquery-3.7.1.min.js"></script>
     <script src="Js/popper.min.js"></script>
+    <script src="Js/bootstrap.min.js"></script>
     <script src="Js/main.js"></script>
 </body>
 </html>
